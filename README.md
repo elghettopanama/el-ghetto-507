@@ -6,7 +6,7 @@ Versión actual: 3.10.0
 
 **Jugar en el navegador:** https://elghettopanama.github.io/el-ghetto-507/
 
-**Bajar el APK para Android:** https://github.com/elghettopanama/el-ghetto-507/releases/latest
+**Bajar el juego (Android y Windows):** https://github.com/elghettopanama/el-ghetto-507/releases/latest
 
 ## Qué hay aquí
 

@@ -1,26 +1,61 @@
-# Crea una versión en Releases con el APK ya firmado.
-# Se sube el APK y sus notas a la rama "subida"; esto lo pasa a Releases y borra la rama, para que el repositorio no engorde.
+# Crea una versión en Releases con el APK ya firmado y el instalador de Windows.
+# Se sube el APK y sus notas a la rama "subida"; esto lo pasa a Releases, borra la rama para que el repositorio no engorde, y arma la versión de PC desde main.
+# La rama "subida-pc" arma solo la de PC y la agrega a la versión que diga pc/package.json.
 name: Publicar versión
 on:
   push:
-    branches: [subida]
+    branches: [subida, subida-pc]
 permissions:
   contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
 jobs:
-  publicar:
+  android:
+    if: github.ref_name == 'subida'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Crear la versión
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           V=$(cat VERSION)
           [[ "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           sha256sum -c El-Ghetto-507.apk.sha256
           gh release create "v$V" El-Ghetto-507.apk El-Ghetto-507.apk.sha256 --target main --title "El Ghetto 507 v$V" --notes-file NOTAS.md --latest
-      - name: Borrar la rama temporal
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/subida"
+  pc:
+    needs: android
+    if: ${{ !cancelled() && (needs.android.result == 'success' || needs.android.result == 'skipped') }}
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Armar el instalador
+        working-directory: pc
+        run: npm ci && npm run arma
+      - name: Probar que abre
+        working-directory: pc
+        run: |
+          "./listo/win-unpacked/El Ghetto 507.exe" --prueba --ignore-gpu-blocklist --use-angle=swiftshader --enable-unsafe-swiftshader || true
+          cat prueba.json
+          grep -q '"ok": true' prueba.json
+      - name: Agregarlo a la versión
+        working-directory: pc/listo
+        run: |
+          set -euo pipefail
+          V=$(node -p "require('../package.json').version")
+          sha256sum El-Ghetto-507-Windows.exe > El-Ghetto-507-Windows.exe.sha256
+          gh release upload "v$V" El-Ghetto-507-Windows.exe El-Ghetto-507-Windows.exe.sha256 --clobber
+          if [ -f ../NOTAS.md ]; then gh release edit "v$V" --notes-file ../NOTAS.md; fi
+  limpia:
+    needs: [android, pc]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
