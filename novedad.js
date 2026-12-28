@@ -1,0 +1,20 @@
+// Aviso de versión nueva del APK. Mira la última versión en los releases del repositorio y, si es más nueva que la instalada, ofrece bajarla.
+// Solo dentro de la app: la web siempre está al día, y si se instaló desde Play Store, la actualiza la tienda.
+const Nueva = { REPO:'elghettopanama/el-ghetto-507', J:null, hay:null, va:false, t:0, msg:'', $:id => document.getElementById(id),
+  mia(){ try { return window.GhettoApp && GhettoApp.version ? String(GhettoApp.version()) : ''; } catch { return ''; } },
+  tienda(){ try { return !!(window.GhettoApp && GhettoApp.tienda && GhettoApp.tienda()); } catch { return false; } },
+  mayor(a, b){ const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; },
+  // de la respuesta de GitHub solo se acepta una versión con números y un APK que baje de este mismo repositorio
+  lee(o){ const v = /^v?(\d{1,3}\.\d{1,3}\.\d{1,3})$/.exec(o && o.tag_name || ''); if (!v || o.draft || o.prerelease) return null; const a = (o.assets || []).find(q => /\.apk$/i.test(q.name || '') && String(q.browser_download_url).startsWith('https://github.com/'+this.REPO+'/releases/download/')); if (!a) return null;
+    const n = String(o.body || '').split('\n').filter(l => !/^\s*#/.test(l)).map(l => l.replace(/^[\s>#*-]+/, '').replace(/[*_`]/g, '').trim()).filter(Boolean).slice(0, 6).map(l => l.slice(0, 140)); return {v:v[1], u:a.browser_download_url, mb:Math.round((a.size || 0)/1048576), n}; },
+  async mira(mano){ if (this.va || !this.mia() || this.tienda()) return; if (!mano && Date.now()-this.t < 6*3600e3) return; this.va = true; this.msg = 'Buscando…'; this.pinta();
+    try { const c = new AbortController(), r = setTimeout(() => c.abort(), 12000), q = await fetch('https://api.github.com/repos/'+this.REPO+'/releases/latest', {signal:c.signal, cache:'no-store', headers:{Accept:'application/vnd.github+json'}}); clearTimeout(r); if (!q.ok && q.status !== 404) throw 0; const o = q.ok ? this.lee(await q.json()) : null; this.t = Date.now(); this.hay = o && this.mayor(o.v, this.mia()) ? o : null; this.msg = this.hay ? 'Hay una nueva: '+this.hay.v : 'Ya tienes la última versión.'; }
+    catch { this.t = Date.now()-6*3600e3+3e5; this.msg = mano ? 'No se pudo revisar. Mira tu internet y prueba otra vez.' : ''; }
+    this.va = false; this.pinta(); if (this.hay && (mano || this.toca())) this.abre(); },
+  // el aviso sale solo una vez al día por versión, y nunca en medio de una partida
+  toca(){ if (!this.J.libre) return false; try { const [v, t] = (localStorage.getItem('pyp-nueva') || '').split('|'); return v !== this.hay.v || Date.now()-t > 864e5; } catch { return true; } },
+  abre(){ const h = this.hay; if (!h) return; try { localStorage.setItem('pyp-nueva', h.v+'|'+Date.now()); } catch {} const d = this.$('nueva'), l = this.$('nuevl'); this.$('nuevt').textContent = 'Versión '+h.v+' disponible'; this.$('nuevp').textContent = `Tienes la ${this.mia()}.`+(h.mb ? ` Pesa ${h.mb} MB.` : ''); l.textContent = ''; for (const t of h.n) { const i = document.createElement('li'); i.textContent = t; l.append(i); } l.hidden = !h.n.length; d.hidden = false; this.$('nuevs').focus(); },
+  pinta(){ const b = this.$('nuevb'), m = this.$('nuevm'); b.hidden = !this.hay; if (m) m.textContent = this.msg; },
+  inicia(J){ this.J = J; const v = this.mia(); if (!v) return; this.$('nuevc').hidden = false; this.$('nuevv').textContent = 'Versión '+v; if (this.tienda()) { this.$('nuevr').hidden = true; this.msg = 'Se actualiza desde Play Store.'; this.pinta(); return; }
+    this.$('nuevb').onclick = () => { J.clic(); this.abre(); }; this.$('nuevr').onclick = () => { J.clic(); this.mira(true); }; this.$('nuevn').onclick = () => { J.clic(); this.$('nueva').hidden = true; }; this.$('nuevs').onclick = () => { J.clic(); this.$('nueva').hidden = true; GhettoApp.abrir(this.hay.u); };
+    setTimeout(() => this.mira(), 2500); setInterval(() => { if (document.hidden || !J.libre) return; if (this.hay && this.toca()) this.abre(); else this.mira(); }, 2000); } };
