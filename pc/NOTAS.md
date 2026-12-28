@@ -1,16 +1,11 @@
-## Novedades
+# El Ghetto 507 3.12.0
 
-- Mapa nuevo: la Cinta Costera, con la Avenida Balboa, el parque, la ciclovía y el malecón
-- Gráficos Ultra, también en Android
-- Calles de asfalto, aceras y banderas en nueve barrios, y Panamá Viejo de día
-- Selector de barrios nuevo, con imágenes de cada mapa
-- Seis maletas y mochilas nuevas; los tatuajes ya se ven al escogerlos
-- Carrera y giros con más peso, y disparos y pasos con más fuerza
-
-## Cómo se instala
-
-**Android:** descarga **El-Ghetto-507.apk** y ábrelo en tu celular.
-
-**Windows:** descarga **El-Ghetto-507-Windows.exe** y ábrelo. F11 cambia entre pantalla completa y ventana.
-
-Si ya tienes el juego, se instala encima y no pierdes nada.
+- Súbete a los balcones: brinca de frente a la pared y baja saltando la baranda. Los bots también lo hacen.
+- Escoge si la partida es de día o de noche.
+- Diez murales de Panamá en las paredes: Marea Roja, Puente de las Américas, empollerada, diablicos, salsa, reggae y más.
+- La sangre queda solo en el borde de la pantalla, y tirado en el piso siempre puedes disparar.
+- Escuadras de hasta 4: invita desde el inicio, el líder arranca y todos caen en el mismo equipo.
+- Inicio nuevo, regalo diario, fichas, niveles VIP y cuatro trajes con tela animada.
+- Ropa nueva: suéter de Panamá, diablico sucio, sonero, campeón, chancletas, botas y gorras.
+- Cinco armas nuevas y nueve pinturas, cinco de ellas animadas.
+- Para jugar juntos en línea, todos necesitan esta versión.

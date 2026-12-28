@@ -55,7 +55,7 @@ public class Principal extends Activity {
     });
     setContentView(web); completa(); web.loadUrl(INICIO);
   }
-  class Puente { @JavascriptInterface public void salir() { runOnUiThread(new Runnable() { @Override public void run() { finishAndRemoveTask(); } }); } @JavascriptInterface public String version() { return "3.11.0"; }
+  class Puente { @JavascriptInterface public void salir() { runOnUiThread(new Runnable() { @Override public void run() { finishAndRemoveTask(); } }); } @JavascriptInterface public String version() { return "3.12.0"; }
     /** Si se instaló desde Play Store, las actualizaciones las maneja la tienda. */
     @JavascriptInterface public boolean tienda() { try { return "com.android.vending".equals(getPackageManager().getInstallerPackageName(getPackageName())); } catch (Exception e) { return false; } }
     /** Abre el navegador del teléfono: Google y Facebook no dejan entrar desde dentro de una app. */
