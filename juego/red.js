@@ -4,9 +4,11 @@
 const Red = {
   ok:false, tipo:null, id:'yo', sala:null, onLista:null, onCaida:null,
 
+  // la página web pública del juego: mismo enlace directo que la app, así juegan juntos celular y PC
+  web(){ return !window.PLOMO_WS && !window.claude && /^https?:$/.test(location.protocol); },
   async iniciar(){
     if (window.PLOMO_WS) return this.iniciarWS();
-    if (window.GhettoApp) return this.iniciarApp();
+    if (window.GhettoApp || this.web()) return this.iniciarApp();
     if (!window.claude || !claude.use) return false;
     const r = await claude.use('room');
     if (!r) return false;

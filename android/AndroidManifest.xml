@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="net.kravenai.ghetto507" android:versionCode="30700" android:versionName="3.7.0" android:installLocation="auto">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="net.kravenai.ghetto507" android:versionCode="30800" android:versionName="3.8.0" android:installLocation="auto">
   <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
   <uses-feature android:glEsVersion="0x00030000" android:required="true"/>
   <uses-feature android:name="android.hardware.microphone" android:required="false"/>
@@ -11,6 +11,7 @@
   <application android:label="@string/app" android:icon="@mipmap/icono" android:theme="@style/Juego" android:hardwareAccelerated="true" android:largeHeap="true" android:usesCleartextTraffic="true" android:allowBackup="true" android:isGame="true">
     <activity android:name=".Principal" android:exported="true" android:screenOrientation="sensorLandscape" android:launchMode="singleTask" android:alwaysRetainTaskState="true" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|fontScale|locale|layoutDirection|touchscreen" android:windowSoftInputMode="adjustPan">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="ghetto507" android:host="vuelta"/></intent-filter>
     </activity>
   </application>
 </manifest>

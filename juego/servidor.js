@@ -2,7 +2,7 @@
 // Uso: npm install && node servidor.js   (puerto con PORT=8080)
 const http = require('http'), fs = require('fs'), path = require('path'), {WebSocketServer} = require('ws'), Cuentas = require('./cuentas.js');
 const PORT = process.env.PORT || 8080, TIPOS = {'.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.json':'application/json', '.jpg':'image/jpeg', '.png':'image/png', '.mp3':'audio/mpeg', '.woff2':'font/woff2', '.webp':'image/webp', '.mp4':'video/mp4'};
-const PUBLICOS = new Set(['/index.html','/datos.js','/sonidos.js','/red.js','/directo.js','/peer.min.js','/voz.js','/juego.js','/mundo.js','/mapa3d.js','/armas.js','/cosas.js','/accesorios.js','/telas.js','/mando.js','/cabezas.js','/cosas.json','/three.module.min.js','/modelos.json']); for (const d of ['tex','son','fue']) for (const f of fs.readdirSync(path.join(__dirname, d))) PUBLICOS.add('/'+d+'/'+f);
+const PUBLICOS = new Set(['/index.html','/datos.js','/sonidos.js','/red.js','/directo.js','/nube.js','/peer.min.js','/voz.js','/juego.js','/mundo.js','/mapa3d.js','/armas.js','/cosas.js','/accesorios.js','/telas.js','/tatuajes.js','/mando.js','/cabezas.js','/cosas.json','/three.module.min.js','/modelos.json']); for (const d of ['tex','son','fue']) for (const f of fs.readdirSync(path.join(__dirname, d))) PUBLICOS.add('/'+d+'/'+f);
 const web = http.createServer(async (q, r) => {
   if (await Cuentas.atiende(q, r, () => wss.clients.size)) return;
   let u = q.url.split('?')[0]; if (u === '/') u = '/index.html';

@@ -2,16 +2,18 @@
 
 Juego PvP 3D ambientado en barrios de Panamá, para navegador y Android. Desarrollado por **Kraven AI Technology**.
 
-Versión actual: 3.7.0
+Versión actual: 3.8.0
+
+**Jugar en el navegador:** https://kraven507.github.io/el-ghetto-507/
 
 ## Qué hay aquí
 
 - `juego/`: el juego completo y su servidor. Cómo instalarlo está en [juego/LEEME.md](juego/LEEME.md).
+- `juego/nube.sql`: la tabla y las reglas de seguridad para guardar el progreso en Supabase.
 - `android/`: el proyecto del APK. Se compila con `JUEGO=../juego bash compila.sh`.
 
 ## Lo que no está incluido
 
-- **La canción del lobby** (`juego/son/cancion.mp3`). Sin ella suena la música original del juego.
 - **La llave de firma del APK** (`llave.jks` y `llave.properties`). Para compilar tu propia versión, pon la tuya en `android/`.
 - **La configuración del servidor.** Copia `juego/config.ejemplo.json` como `juego/config.json` y complétala.
 

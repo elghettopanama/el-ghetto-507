@@ -55,9 +55,11 @@ public class Principal extends Activity {
     });
     setContentView(web); completa(); web.loadUrl(INICIO);
   }
-  class Puente { @JavascriptInterface public void salir() { runOnUiThread(new Runnable() { @Override public void run() { finishAndRemoveTask(); } }); } @JavascriptInterface public String version() { return "3.7.0"; }
+  class Puente { @JavascriptInterface public void salir() { runOnUiThread(new Runnable() { @Override public void run() { finishAndRemoveTask(); } }); } @JavascriptInterface public String version() { return "3.8.0"; }
     /** Abre el navegador del teléfono: Google y Facebook no dejan entrar desde dentro de una app. */
     @JavascriptInterface public void abrir(final String u) { if (u == null || !(u.startsWith("https://") || u.startsWith("http://"))) return; runOnUiThread(new Runnable() { @Override public void run() { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u)).addCategory(Intent.CATEGORY_BROWSABLE)); } catch (Exception e) { } } }); }
+    /** Compartir la invitación a la sala por WhatsApp, mensajes o lo que tenga el teléfono. */
+    @JavascriptInterface public void comparte(final String t) { if (t == null || t.length() > 600) return; runOnUiThread(new Runnable() { @Override public void run() { try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t), "Invitar amigos")); } catch (Exception e) { } } }); }
     /** Partida a medias: se escribe al momento, aunque el teléfono cierre la app un segundo después. */
     @JavascriptInterface public void pon(String v) { if (v == null || v.length() < 60000) getSharedPreferences("partida", 0).edit().putString("vuelta", v == null ? "" : v).commit(); }
     @JavascriptInterface public String dame() { return getSharedPreferences("partida", 0).getString("vuelta", ""); } }
@@ -80,6 +82,9 @@ public class Principal extends Activity {
     @Override public int read(byte[] b, int o, int n) throws IOException { if (q <= 0) return -1; int r = in.read(b, o, Math.min(n, q)); if (r > 0) q -= r; return r; }
     @Override public int available() throws IOException { return Math.min(q, in.available()); } }
 
+  /** Regreso del navegador después de entrar con Google o Facebook. El código solo sirve en el teléfono que lo pidió. */
+  void regreso(Intent i) { Uri u = i == null ? null : i.getData(); if (u == null || web == null || !"ghetto507".equals(u.getScheme()) || !"vuelta".equals(u.getHost())) return; String c = u.getQueryParameter("code"); if (c == null || !c.matches("[\\w-]{8,200}")) c = ""; web.evaluateJavascript("window.vuelta&&vuelta('" + c + "')", null); }
+  @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); regreso(i); }
   void completa() { getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION); }
   @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) completa(); }
   @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) { if (c == 7 && pidiendo != null) { if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) pidiendo.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE}); else pidiendo.deny(); pidiendo = null; } }
