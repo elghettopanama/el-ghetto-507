@@ -55,7 +55,7 @@ public class Principal extends Activity {
     });
     setContentView(web); completa(); web.loadUrl(INICIO);
   }
-  class Puente { @JavascriptInterface public void salir() { runOnUiThread(new Runnable() { @Override public void run() { finishAndRemoveTask(); } }); } @JavascriptInterface public String version() { return "3.9.0"; }
+  class Puente { @JavascriptInterface public void salir() { runOnUiThread(new Runnable() { @Override public void run() { finishAndRemoveTask(); } }); } @JavascriptInterface public String version() { return "3.9.1"; }
     /** Abre el navegador del teléfono: Google y Facebook no dejan entrar desde dentro de una app. */
     @JavascriptInterface public void abrir(final String u) { if (u == null || !(u.startsWith("https://") || u.startsWith("http://"))) return; runOnUiThread(new Runnable() { @Override public void run() { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u)).addCategory(Intent.CATEGORY_BROWSABLE)); } catch (Exception e) { } } }); }
     /** Compartir la invitación a la sala por WhatsApp, mensajes o lo que tenga el teléfono. */

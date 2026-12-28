@@ -2,9 +2,9 @@
 
 Juego PvP 3D ambientado en barrios de Panamá, para navegador y Android. Desarrollado por **Kraven AI Technology**.
 
-Versión actual: 3.9.0
+Versión actual: 3.9.1
 
-**Jugar en el navegador:** https://kraven507.github.io/el-ghetto-507/
+**Jugar en el navegador:** https://elghettopanama.github.io/el-ghetto-507/
 
 ## Qué hay aquí
 
