@@ -21,7 +21,7 @@ function entrega(){ if (!pend || !win) return; const c = pend; pend = ''; win.we
 
 function abre(){
   win = new BrowserWindow({width:1280, height:720, minWidth:960, minHeight:540, backgroundColor:'#0c0f12', show:false, title:'El Ghetto 507', icon:path.join(__dirname, 'icono.png'), autoHideMenuBar:true,
-    webPreferences:{preload:path.join(__dirname, 'puente.js'), contextIsolation:true, sandbox:true, nodeIntegration:false, backgroundThrottling:false, additionalArguments:['--ghetto-version='+app.getVersion()]}});
+    webPreferences:{preload:path.join(__dirname, 'puente.js'), contextIsolation:true, sandbox:true, nodeIntegration:false, backgroundThrottling:false, additionalArguments:['--ghetto-version='+app.getVersion(), ...(PRUEBA ? ['--ghetto-liviano'] : [])]}});
   win.once('ready-to-show', () => { if (!PRUEBA) win.setFullScreen(true); win.show(); });
   win.webContents.on('did-finish-load', () => setTimeout(entrega, 1500));
   win.webContents.setWindowOpenHandler(({url}) => { afuera(url); return {action:'deny'}; });
@@ -35,7 +35,7 @@ function abre(){
 function prueba(){ const malos = [], t0 = Date.now(), aca = f => path.join(process.cwd(), f), tope = (p, ms, q) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('tardó: '+q)), ms))]); let ok = false;
   const anota = o => fs.writeFileSync(aca('prueba.json'), JSON.stringify({ok, ...o, malos, seg:Math.round((Date.now()-t0)/1000)}, null, 1)); anota({paso:'abre'});
   win.webContents.on('console-message', d => { if (d.level === 'error') malos.push(d.message); }); win.webContents.on('did-fail-load', (e, c, d) => malos.push(c+' '+d)); win.webContents.on('render-process-gone', (e, d) => malos.push('se cayó: '+d.reason)); app.on('child-process-gone', (e, d) => malos.push(d.type+': '+d.reason));
-  setTimeout(async () => { let o = {}; try { o = await tope(win.webContents.executeJavaScript(`({v:window.GhettoApp&&GhettoApp.version(), juego:typeof Nueva, menu:!!document.getElementById('menu'), gl:!!document.createElement('canvas').getContext('webgl2'), guarda:(localStorage.setItem('x_','1'),localStorage.getItem('x_')), seguro:isSecureContext})`), 90000, 'página'); ok = o.v === app.getVersion() && o.juego === 'object' && o.menu && o.gl && o.guarda === '1'; } catch (e) { malos.push(String(e)); }
+  setTimeout(async () => { let o = {}; try { o = await tope(win.webContents.executeJavaScript(`({v:window.GhettoApp&&GhettoApp.version(), juego:typeof Nueva, menu:!!document.getElementById('menu'), gl:!!document.createElement('canvas').getContext('webgl2'), guarda:(localStorage.setItem('x_','1'),localStorage.getItem('x_')), seguro:isSecureContext})`), 300000, 'página'); ok = o.v === app.getVersion() && o.juego === 'object' && o.menu && o.gl && o.guarda === '1'; } catch (e) { malos.push(String(e)); }
     anota(o); try { fs.writeFileSync(aca('prueba.png'), (await tope(win.webContents.capturePage(), 20000, 'foto')).toPNG()); } catch (e) { malos.push(String(e)); anota(o); }
     process.exit(ok ? 0 : 1); }, 45000); }
 

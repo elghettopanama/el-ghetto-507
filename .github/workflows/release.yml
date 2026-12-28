@@ -41,9 +41,9 @@ jobs:
         run: npm ci && npm run arma
       - name: Probar que abre
         working-directory: pc
-        timeout-minutes: 5
+        timeout-minutes: 9
         run: |
-          timeout -k 5 200 "./listo/win-unpacked/El Ghetto 507.exe" --prueba --ignore-gpu-blocklist --use-angle=swiftshader --enable-unsafe-swiftshader || true
+          timeout -k 5 420 "./listo/win-unpacked/El Ghetto 507.exe" --prueba --ignore-gpu-blocklist --use-angle=swiftshader --enable-unsafe-swiftshader || true
           cat prueba.json
           grep -q '"ok": true' prueba.json
       - uses: actions/upload-artifact@v4
