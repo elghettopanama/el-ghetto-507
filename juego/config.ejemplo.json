@@ -1,0 +1,8 @@
+{
+  "direccion": "https://ghetto507.htspanama.net",
+  "contacto": "",
+  "detras_de_proxy": true,
+  "google": {"id": "", "secreto": ""},
+  "facebook": {"id": "", "secreto": ""},
+  "correo": {"servidor": "", "puerto": 587, "usuario": "", "clave": "", "de": ""}
+}

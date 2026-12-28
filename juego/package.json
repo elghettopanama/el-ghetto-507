@@ -1,0 +1,13 @@
+{
+  "name": "el-ghetto-507",
+  "version": "3.4.0",
+  "private": true,
+  "main": "servidor.js",
+  "scripts": {
+    "start": "node servidor.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0",
+    "nodemailer": "^11.4.1"
+  }
+}

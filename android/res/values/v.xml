@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="app">El Ghetto 507</string><color name="negro">#ff000000</color><color name="fondo">#ff14080a</color>
+<style name="Juego" parent="@android:style/Theme.Material.NoActionBar.Fullscreen"><item name="android:windowBackground">@color/negro</item><item name="android:colorPrimaryDark">@color/negro</item><item name="android:colorAccent">#ffff3b2a</item></style></resources>
