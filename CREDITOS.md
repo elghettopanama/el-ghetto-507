@@ -13,7 +13,7 @@
 - Logotipo, fondo del lobby y referencias de los mapas: imágenes aportadas por el dueño del proyecto, adaptadas.
 - Contorno de Panamá: Natural Earth (dominio público), vía world-atlas.
 - Caretas, lentes, dijes, relojes, y bolsos: hechos para este juego.
-- Logo animado de Kraven AI y canción del lobby: aportados por el dueño del proyecto.
+- Logo animado de Kraven AI y canción del lobby: aportados por el dueño del proyecto, que indica que la canción es de uso libre.
 - Lanzacocos, machete, cuchillo, granadas, accesorios del taller, música, ambientes e interfaz: hechos para este juego por Kraven AI Technology.
 - La música es original y está tocada con los instrumentos de FluidR3 GM (Frank Wen, licencia MIT).
 - Iconos de los botones: game-icons.net (Lorc, Delapouite, Skoll y otros colaboradores), licencia CC BY 3.0, https://creativecommons.org/licenses/by/3.0/ , adaptados. Material Design Icons, licencia Apache 2.0. Los logos de Google y Facebook son marcas de sus dueños.
