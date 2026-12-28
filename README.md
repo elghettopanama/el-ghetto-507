@@ -2,7 +2,7 @@
 
 Juego PvP 3D ambientado en barrios de Panamá, para navegador y Android. Desarrollado por **Kraven AI Technology**.
 
-Versión actual: 3.8.0
+Versión actual: 3.9.0
 
 **Jugar en el navegador:** https://kraven507.github.io/el-ghetto-507/
 
@@ -20,3 +20,7 @@ Versión actual: 3.8.0
 ## Créditos
 
 Los personajes, texturas y sonidos de terceros conservan su propia licencia: [CREDITOS.md](juego/CREDITOS.md), [CREDITOS-SONIDO.md](juego/CREDITOS-SONIDO.md) y [LICENCIA-ROCKETBOX.md](juego/LICENCIA-ROCKETBOX.md).
+
+## Amigos y chat
+
+`juego/social.js` es la pantalla de amigos y el chat. Sus tablas se crean en Supabase con `juego/nube.sql` y luego `juego/amigos.sql`.
