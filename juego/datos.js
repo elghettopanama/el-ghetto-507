@@ -69,11 +69,11 @@ const FFA = ['#ffc21f','#17c3b2','#ff5a7a','#9a6bff','#7ed321','#ff8a1f','#4aa8f
 // bajos: c=carro, k=cajas, a=árbol, m=mesa de dominó, p=piedra
 // plaza: sin calle principal; agua: canal o quebrada (no se cruza, pero se dispara por encima); malla: cerca de cancha (las balas pasan); est 'a|b': el gemelo girado lleva otro edificio
 const BARRIOS = [
-  {n:'San Miguelito', calles:['Calle L', 'Los Andes'], fondo:'lomas', banda:'Los Escalones', col:'#ffc21f', piso:'concreto', norte:'casas', sur:'casas', plaza:1,
+  {n:'San Miguelito', calle:1, calles:['Calle L', 'Los Andes'], fondo:'lomas', banda:'Los Escalones', col:'#ffc21f', piso:'concreto', norte:'casas', sur:'casas', plaza:1,
    pal:['#ff7b54','#ffd25a','#3fc1c0','#f26d9b','#7fc96b','#6d8bea'], tipo:'zinc',
    ed:[[7,2,3,3],[11,1,3,2],[6,8,3,3],[12,5,3,3],[16,1,3,3],[25,1,3,3],[16,6,2,3],[26,5,2,4],[37,1,3,4],[37,7,4,2],[2,9,2,2],[20,7,4,4,'iglesia|zinc']],
    agua:[[7,14,8,2]], bajo:[[13,10,'k'],[29,10,'k'],[34,10,'a'],[10,12,'c'],[19,12,'z'],[25,12,'t'],[31,11,'m'],[23,3,'a'],[15,11,'a']], deco:[['puente',15,14,2,2],['puente',27,14,2,2]]},
-  {n:'El Chorrillo', calles:['Calle 27', 'Av. de los Poetas'], fondo:'ancon', banda:'Los Multis', col:'#17c3b2', piso:'concreto', norte:'casas', sur:'mar', plaza:1,
+  {n:'El Chorrillo', calle:1, calles:['Calle 27', 'Av. de los Poetas'], fondo:'ancon', banda:'Los Multis', col:'#17c3b2', piso:'concreto', norte:'casas', sur:'mar', plaza:1,
    pal:['#e8c25a','#e8765e','#f4e3c1','#e39a62','#d9b45a'], tipo:'multi',
    ed:[[7,1,7,3],[7,6,4,5],[16,1,4,3,'zinc'],[22,1,5,3],[37,1,3,5],[37,8,4,3],[13,6,2,3,'zinc'],[2,9,3,2,'zinc']],
    malla:[[16,11,5,1],[23,11,5,1]], deco:[['futbol',16.4,12.2,11.2,5.6],['botes',0,0,0,0]], bajo:[[17,8,'t'],[25,8,'k'],[30,11,'c'],[12,12,'a'],[34,12,'a'],[29,8,'k'],[20,6,'m'],[13,13,'b']]},
@@ -92,7 +92,7 @@ const BARRIOS = [
    ed:[[7,1,6,4],[7,7,3,3],[15,1,5,4],[22,1,5,4],[37,1,4,4],[37,7,3,4],[2,9,3,2],[12,7,4,2],[25,7,3,2]],
    deco:[['plaza',16,10,12,10,'#a85a48'],['kiosco',22,15,2.4,0,'#3f7a5c']], postes_:[[19.9,14.1],[19.9,15.9],[21.1,12.9],[22.9,12.9]],
    bajo:[[17,11,'a'],[26,11,'a'],[12,12,'c'],[30,12,'k'],[33,12,'c'],[20,10,'b'],[23,10,'b'],[18,7,'t'],[22,7,'t'],[10,12,'k'],[20,6,'a']]},
-  {n:'Barrio Bolívar', calles:['Calle A Norte', 'Av. 3 de Noviembre'], fondo:'baru', banda:'Los Barú', col:'#7ed321', piso:'concreto', norte:'casas', sur:'casas', plaza:1,
+  {n:'Barrio Bolívar', calle:1, calles:['Calle A Norte', 'Av. 3 de Noviembre'], fondo:'baru', banda:'Los Barú', col:'#7ed321', piso:'concreto', norte:'casas', sur:'casas', plaza:1,
    pal:['#f6d186','#8ecae6','#f4978e','#b7e4c7','#f1faee','#e9a35b'], tipo:'zinc',
    ed:[[7,1,4,3],[13,1,3,3],[24,1,4,3],[30,1,4,3],[7,6,3,4],[12,6,3,2],[28,6,3,2],[37,1,4,3],[37,7,4,3],[2,9,3,2],[19,2,6,4,'iglesia|colonial']],
    deco:[['plaza',14,9,16,12,'#b98a62'],['kiosco',22,15,2.8,0,'#8a2f26']], postes_:[[19.5,14],[19.5,16],[21,12.5],[23,12.5]],
@@ -107,40 +107,53 @@ const BARRIOS = [
    ed:[[7,1,4,3],[7,6,4,4],[13,1,2,5],[29,1,4,3],[29,6,2,4],[37,1,4,4],[37,8,3,3],[2,9,3,2],[17,1,10,4,'normal|normal'],[13,8,2,2]],
    deco:[['plaza',15,8,14,14,'#a86a52'],['kiosco',22,15,2.2,0,'#5a6e8a']], postes_:[[20.1,14.2],[20.1,15.8],[21.2,13.1],[22.8,13.1]],
    bajo:[[16,9,'a'],[21,9,'a'],[27,9,'a'],[16,13,'a'],[18,11,'b'],[24,11,'b'],[12,12,'c'],[32,12,'c'],[25,7,'c'],[33,10,'m'],[11,5,'k'],[34,6,'k'],[19,7,'a']]},
-  {n:'Barraza', calles:['Calle 26', 'Malecón'], fondo:'ancon', banda:'Los del Muelle', col:'#4aa8ff', piso:'adoquin', norte:'casas', sur:'mar', plaza:1,
+  {n:'Barraza', calle:1, calles:['Calle 26', 'Malecón'], fondo:'ancon', banda:'Los del Muelle', col:'#4aa8ff', piso:'adoquin', norte:'casas', sur:'mar', plaza:1,
    pal:['#5fb7a5','#f0c05a','#e9785f','#7ab0d8','#eadfc2','#8fc08a'], tipo:'zinc',
    ed:[[7,1,3,3],[7,6,4,4],[12,2,4,3,'multi'],[17,1,3,2],[25,1,3,3],[26,6,2,3],[13,8,3,2],[37,2,3,3],[37,8,4,2],[2,9,3,2],[20,6,4,4,'iglesia|colonial']],
    deco:[['plaza',14,11,16,8,'#b9745a'],['botes',0,0,0,0]],
    bajo:[[17,12,'t'],[25,12,'t'],[21,12,'a'],[14,13,'b'],[28,13,'b'],[11,12,'c'],[32,12,'c'],[18,8,'t'],[30,10,'k'],[12,6,'k'],[34,10,'a']]},
-  {n:'Cabo Verde', calles:['Calle 17', 'Curundú'], fondo:'lomas', banda:'Los del Patio', col:'#9ad14b', piso:'adoquin', norte:'casas', sur:'casas', plaza:1,
+  {n:'Cabo Verde', calle:1, calles:['Calle 17', 'Curundú'], fondo:'lomas', banda:'Los del Patio', col:'#9ad14b', piso:'adoquin', norte:'casas', sur:'casas', plaza:1,
    pal:['#8fd0b8','#f0c868','#e88a9a','#c0a6d8','#f0a27a','#8fc4d8'], tipo:'colonial',
    ed:[[7,1,5,3],[7,6,2,5],[12,6,4,3],[14,1,6,3],[22,1,6,3],[26,6,2,3],[37,1,4,4],[37,8,3,3],[2,9,3,2],[18,6,3,3]],
    deco:[['mosaico',15,10.5,14,9]],
    bajo:[[17,12,'m'],[26,12,'m'],[21,13,'a'],[13,12,'k'],[30,12,'c'],[23,7,'a'],[11,12,'a'],[33,11,'k'],[10,13,'c']]},
-  {n:'Juan Díaz', calles:['Av. Domingo Díaz', 'Calle 116'], fondo:'lomas', banda:'Los de la Terminal', col:'#ff8a3c', piso:'asfalto', norte:'casas', sur:'casas', plaza:1,
+  {n:'Juan Díaz', calle:1, calles:['Av. Domingo Díaz', 'Calle 116'], fondo:'lomas', banda:'Los de la Terminal', col:'#ff8a3c', piso:'asfalto', norte:'casas', sur:'casas', plaza:1,
    pal:['#f0c23a','#e27aa6','#7fc06a','#e8803a','#5aa6d0','#a884c8'], tipo:'zinc',
    ed:[[9,6,4,3],[14,6,4,3],[19,6,4,3],[24,6,4,3],[7,1,4,3],[13,1,4,3],[20,1,4,3],[26,1,3,3],[37,1,4,3],[37,7,4,3],[2,9,3,2],[17,13,4,1,'bus|bus']],
    deco:[['terminal',14,11.6,16,6.8]], postes_:[[14.6,12.1],[19.4,12.1],[24.6,12.1],[29.4,12.1]],
    bajo:[[11,12,'c'],[32,12,'c'],[23,13,'b'],[25,13,'b'],[15,10,'k'],[29,11,'k'],[6,12,'a'],[35,11,'a'],[8,10,'c']]},
-  {n:'La Rosita de Río Abajo', calles:['Calle 9', 'Vía España'], fondo:'lomas', banda:'Los Rosales', col:'#ff5a9a', piso:'adoquin', norte:'casas', sur:'casas', plaza:1,
+  {n:'La Rosita de Río Abajo', calle:1, calles:['Calle 9', 'Vía España'], fondo:'lomas', banda:'Los Rosales', col:'#ff5a9a', piso:'adoquin', norte:'casas', sur:'casas', plaza:1,
    pal:['#e85a8a','#3fb8a8','#f0b84a','#8ac85a','#e8704a','#6aa8d8'], tipo:'zinc',
    ed:[[7,1,4,3],[7,7,3,3],[12,2,4,3],[13,7,3,3],[24,1,4,3],[26,6,2,3],[37,2,4,3],[37,8,3,3],[2,9,3,2],[18,5,5,4,'rosa|zinc']],
    agua:[[5,13,5,2]], deco:[['plaza',14,10,16,10,'#b8795e']],
    bajo:[[16,12,'t'],[21,12,'t'],[26,12,'t'],[19,10,'r'],[20,10,'r'],[21,10,'r'],[30,12,'k'],[12,11,'k'],[33,10,'a'],[24,10,'k'],[13,14,'b']]},
-  {n:'Pedregal', calles:['Calle Principal', 'Rana de Oro'], fondo:'lomas', banda:'Los del Taller', col:'#c79bff', piso:'concreto', norte:'casas', sur:'casas', plaza:1,
+  {n:'Pedregal', calle:1, calles:['Calle Principal', 'Rana de Oro'], fondo:'lomas', banda:'Los del Taller', col:'#c79bff', piso:'concreto', norte:'casas', sur:'casas', plaza:1,
    pal:['#e88aa0','#4ab8a0','#f0c04a','#e8764a','#7ab0d8','#d8d0b8'], tipo:'zinc',
    ed:[[7,1,4,3],[7,6,3,4],[12,2,3,3],[13,7,3,3],[17,1,4,3],[24,1,4,3],[26,6,2,3],[37,1,4,4],[37,8,3,3],[2,9,3,2],[18,6,6,4,'taller|zinc'],[20,12,4,1,'bus|bus']],
    agua:[[4,14,9,2]], deco:[['puente',13,14,2,2],['puente',29,14,2,2]],
    bajo:[[17,12,'k'],[26,12,'c'],[30,11,'a'],[33,12,'c'],[12,12,'c'],[25,10,'k'],[11,5,'a'],[34,9,'k']]},
-  {n:'San Joaquín', calles:['Calle 1', 'Vía Tocumen'], fondo:'lomas', banda:'Los de la Cancha', col:'#3fd0c0', piso:'concreto', norte:'casas', sur:'casas', plaza:1,
+  {n:'San Joaquín', calle:1, calles:['Calle 1', 'Vía Tocumen'], fondo:'lomas', banda:'Los de la Cancha', col:'#3fd0c0', piso:'concreto', norte:'casas', sur:'casas', plaza:1,
    pal:['#c86a4a','#d8b482','#b85a44','#c8a070'], tipo:'multi',
    ed:[[8,2,9,3],[19,2,8,3],[7,7,3,4,'zinc'],[13,7,3,2,'zinc'],[26,7,2,3,'zinc'],[37,1,3,5],[37,8,4,3,'zinc'],[2,9,3,2,'zinc']],
    malla:[[16,10,5,1],[23,10,5,1]], deco:[['basket',16.4,11.2,11.2,7.6]],
    bajo:[[12,12,'a'],[32,12,'a'],[14,13,'b'],[30,11,'k'],[11,12,'c'],[18,7,'t'],[22,7,'k'],[34,10,'k'],[29,13,'b'],[5,7,'a']]},
+  // Cinta Costera: mapa entero dibujado a mano (sin gemelo girado). Avenida Balboa al norte, el parque al medio y el malecón al sur
+  {n:'Cinta Costera', calles:['Av. Balboa', 'Calle 36'], fondo:'ciudad', banda:'Los del Malecón', col:'#35c6e8', piso:'pasto', norte:'mar', sur:'mar', plaza:1, unico:1,
+   pal:['#e9eef0','#dfe6e4','#cfd8dc','#f0e4cf'], tipo:'vidrio',
+   ed:[[1,1,7,3],[9,1,6,3],[16,1,8,3],[25,1,6,3],[32,1,7,3],[40,1,6,3],[47,1,8,3],
+       [26,12,4,4,'monumento'],[17,11,3,3,'rampa'],[9,13,3,2,'quiosco'],[36,12,3,2,'quiosco'],[46,24,3,2,'quiosco'],[10,26,3,2,'quiosco'],[25,30,6,1,'letras'],[33,6,4,1,'bus']],
+   malla:[[35,16,13,1],[35,24,13,1]],
+   faroles:[[4,11],[13,11.5],[23.5,11],[33.4,11],[42.4,11.4],[51,11],[7,17],[15.6,17.2],[21.5,17],[34,19],[50.2,20.4],[8,23.6],[16.3,24],[23,25.4],[33,25.6],[42,27.6],[51.4,27],[5,31],[13.5,31],[22,31],[33.5,31],[43,31],[51.5,31],[9.5,36.6],[18.5,36.6],[28,36.6],[37.5,36.6],[46.5,36.6]],
+   deco:[['costa',0,0,0,0],['basket',36.4,17,11.2,7]],
+   bajo:[[9,5,'c'],[17,8,'c'],[23,5,'c'],[29,8,'c'],[39,5,'c'],[43,8,'c'],[50,5,'c'],[4,8,'c'],[12,7,'a'],[21,7,'a'],[27,7,'a'],[39,7,'a'],[47,7,'a'],
+     [4,13,'a'],[14,14,'a'],[22,12,'a'],[23,15,'a'],[32,12,'a'],[33,15,'a'],[42,12,'a'],[45,14,'a'],[50,13,'a'],[52,17,'a'],
+     [6,17,'s'],[10,18,'s'],[13,20,'a'],[17,18,'s'],[5,21,'a'],[9,22,'s'],[16,21,'s'],[20,16,'b'],[21,20,'s'],[24,17,'s'],[31,17,'s'],[32,22,'s'],[24,23,'s'],[30,24,'b'],[25,20,'b'],
+     [3,25,'s'],[7,27,'a'],[15,26,'a'],[14,29,'s'],[19,28,'a'],[20,25,'s'],[22,28,'s'],[28,27,'a'],[33,28,'s'],[36,27,'a'],[38,29,'s'],[41,26,'s'],[44,28,'a'],[51,24,'s'],[50,28,'a'],[42,14,'s'],[48,16,'s'],[6,29,'a'],
+     [4,34,'b'],[11,34,'b'],[16,35,'a'],[20,34,'s'],[25,35,'b'],[32,34,'b'],[36,35,'a'],[39,34,'s'],[45,35,'b'],[50,34,'b'],[8,36,'a'],[28,36,'k'],[13,37,'k'],[42,37,'k'],[22,37,'a'],[48,37,'a']]},
 ];
 { // pasa cada barrio a la rejilla grande y le pone su anillo: [x,y,ancho,alto,estilo,altura]; solo la mitad de arriba, la otra es la misma girada
   const r0 = n => () => { n = n*16807 % 2147483647; return n/2147483647; };
-  BARRIOS.forEach((d, i) => { const r = r0(i*977+41); for (const l of [d.ed, d.agua, d.malla, d.bajo]) for (const b of l || []) { b[0] += OX; b[1] += OY; } for (const b of d.deco || []) if (b[0] !== 'botes') { b[1] += OX; b[2] += OY; } for (const p of d.postes_ || []) { p[0] += OX; p[1] += OY; }
+  BARRIOS.forEach((d, i) => { if (d.unico) { d.anillo = []; return; } const r = r0(i*977+41); for (const l of [d.ed, d.agua, d.malla, d.bajo]) for (const b of l || []) { b[0] += OX; b[1] += OY; } for (const b of d.deco || []) if (b[0] !== 'botes') { b[1] += OX; b[2] += OY; } for (const p of d.postes_ || []) { p[0] += OX; p[1] += OY; }
     const casa = d.tipo === 'piedra' ? 'zinc' : d.tipo, ruina = d.tipo === 'piedra'; d.anillo = [];
     for (let x = 9+(r()*2|0); x < MW-4;) { const w = Math.min(ruina ? 2+(r()*3|0) : 3+(r()*3|0), MW-3-x); if (w > 1) d.anillo.push([x, 1, w, ruina ? 1 : 2+(r()*2|0), ruina ? 'piedra' : casa]); x += w+1+(r() < .35 ? 1 : 0); }
     for (let y = 12; y < 28;) { const h = 2+(r()*2|0); if (y > CA-3-h && y < CA+2) { y = CA+2; continue; } if (ruina) { if (r() < .5) d.anillo.push([1, y, 1, h, 'piedra']); } else d.anillo.push([1, y, 3, h, casa]); y += h+1; }
@@ -154,9 +167,27 @@ const FRASES = ['Te bajaron, fren','Ayala vida','Te dejaron en el piso','¡Chuzo
 
 const CONSEJOS = ['A la cabeza el tiro hace más del doble de daño.','Si te dan en una pierna vas a cojear. Véndate con H.','Si te dan en un brazo, la mira baila y recargas más lento.','Una pared para todos los tiros. Si no te ven, no te dan.','Llevas dos armas: una larga y una corta. Cámbialas con 1 y 2, o tocando el arma.','Un filo no gasta balas y pega más que cualquier pistola.','Corriendo, agáchate y te deslizas por el piso.','Las vendas extra se compran en el botiquín de la tienda.','Al morir ves la jugada desde los ojos del que te bajó. Espacio la salta.','Apuntando y en movimiento, la barra espaciadora te hace rodar. Tiene cinco segundos de espera.','Con Q y E te asomas a la izquierda o a la derecha sin salir de la esquina.','Correr gasta aire. Si se vacía, toca caminar un rato.','Un compañero caído todavía se puede levantar: párate a su lado y deja F presionada.','El arma de quien cae se queda en el piso, con sus balas. Recógela con F.','Mantén T para hablar por radio con tu equipo. Con Z mandas una orden rápida y los bots la siguen.','Espacio frente a una caja, un carro o una cerca: la brincas.','La quebrada se cruza a pie, pero vas lento y haces ruido.','Cuando caes tienes diez segundos: aprovecha y cambia tu clase.','Detrás de un carro te tapas y todavía puedes disparar por encima.','Si dejas un rastro de sangre, te van a seguir.'];
 
+// Ficha de cada barrio en el selector: qué es, cómo se pelea y a qué hora
+const LUGAR = [
+  ['Lomas, escaleras y casas de zinc pegadas una con otra. La quebrada parte el barrio en dos.','Callejones','Atardecer'],
+  ['Multifamiliares altos alrededor de la cancha, a un paso del mar y del Cerro Ancón.','Balcones y cancha','Atardecer'],
+  ['Las ruinas de la primera ciudad, con la torre de la catedral y el Puente del Rey.','Campo abierto','Mediodía'],
+  ['Casas de madera con balcón corrido, matas de bambú y el kiosco turquesa.','Bambú y esquinas','Mañana'],
+  ['La plaza de árboles viejos donde baja la Avenida Central, con el Ancón de fondo.','Plaza','Tarde'],
+  ['La iglesia y el parque de David, con el volcán Barú mirando desde arriba.','Parque','Mediodía'],
+  ['Muelles de madera, playa y casas de colores sobre el Caribe.','Muelles y arena','Mediodía'],
+  ['El corazón de Santiago: el parque, el kiosco y la escuela normal.','Plaza','Tarde'],
+  ['La iglesia, el mercado de toldos y el malecón donde amarran los botes.','Mercado y malecón','Mañana'],
+  ['Un patio grande de mosaicos entre casas de dos pisos y mesas de dominó.','Patio central','Mañana'],
+  ['La terminal con sus diablos rojos, techos largos y mucho carro.','Techos y buses','Atardecer'],
+  ['El mercado de flores frente al mural de la rosa.','Mercado','Mañana'],
+  ['El taller de los diablos rojos, junto a la zanja y sus puentes.','Taller','Atardecer'],
+  ['Edificios largos alrededor de la cancha de básquet, con lluvia.','Cancha','Noche con lluvia'],
+  ['Avenida Balboa, el parque, la ciclovía y el malecón, con las torres de la ciudad encima.','Parque abierto','Mañana'],
+];
 // Ciudades del selector: posición real sobre el contorno del país (Natural Earth, dominio público)
 const CIUDADES = [
-  {n:'Ciudad de Panamá', b:[0,1,8,9,4,10,11,12,13,2], d:'Diez barrios de la capital, de Santa Ana a Pedregal.', l:[18,34,'start']},
+  {n:'Ciudad de Panamá', b:[14,0,1,8,9,4,10,11,12,13,2], d:'Once barrios de la capital, de la Cinta Costera a Pedregal.', l:[18,34,'start']},
   {n:'Colón', b:[3], d:'Casas de madera entre bambú, con su kiosco turquesa.', l:[18,-16,'start']},
   {n:'David', b:[5], d:'Chiriquí a mediodía, con el volcán Barú al fondo.', l:[0,40,'middle']},
   {n:'Bocas del Toro', b:[6], d:'Casas de madera, palmas y mar Caribe.', l:[-6,-30,'start']},
@@ -193,7 +224,7 @@ const CREA = {
   pulsera: ['Sin pulsera','De oro','De plata','De cuero','Roja','Negra','Turquesa'], pulCol: [0,0xd09a38,0xd2d6dc,0x5a3620,0xb01814,0x141518,0x0f8f96],
   guantes: ['Sin guantes','Negros','Sin dedos','Rojos','Blancos','Camuflados'], guanCol: ['','#17181b','#17181b','#8d1f1c','#dedad0','#4a5138'],
   zapCol: ['','#e9e6de','#17181b','#b01814','#1d3f8c','#d9a520','#1f7a4a','#d0508a','#e8641a','#54407e','#14a0a8'], zapNom: ['Original','Blancos','Negros','Rojos','Azules','Dorados','Verdes','Rosados','Naranjas','Morados','Turquesa'],
-  pecho: ['Nada','Cangurera cruzada','Chaleco antibalas','Mochila','Mochila camuflada','Mochila Grafiti 507','Bandolera de cuero','Riñonera','Mochila Kraven monograma','Mochila acolchada','Mochila roja','Cartera de cadena','Mochila Diablo Rojo','Mochila plateada','Mochila lluvia de balboas'],
+  pecho: ['Nada','Cangurera cruzada','Chaleco antibalas','Mochila','Mochila camuflada','Mochila Grafiti 507','Bandolera de cuero','Riñonera','Mochila Kraven monograma','Mochila acolchada','Mochila roja','Cartera de cadena','Mochila Diablo Rojo','Mochila plateada','Mochila lluvia de balboas','Maleta deportiva roja','Maleta deportiva 507','Mochila de mola','Mochila bandera de Panamá','Mochila táctica arena','Maletín blindado'],
   diseno: ['Sin estampado','Rayas','Número 507','Franja','Camuflaje','Tropical','Rayo','Estrellas','El Ghetto 507','Corona','Panamá','Jersey 07','Pantera','Letra gótica','Bandera','Mi imagen','Cobra','Ángel 507','Rosas','Corazón en llamas','Kraven','Universidad Ghetto','Calavera','Mariposas'],
   tela: ['Lisa','Paliacate','Cuadros','Camuflaje urbano','Camuflaje verde','Raya fina','Teñido a mano','Hawaiana','Ajedrez','Llamas','Cadenas','Mi tela','Monograma K','Nubes','Rayo ácido','Billetes','Leopardo','Mosaico de mola'],
   tipo: [['Normal','Atlético','Musculoso','Grande','Delgado'],['Normal','Atlética','Con curvas','Grande','Delgada']],
@@ -216,7 +247,7 @@ const BANDA = [[['La 507',1,0,16,11,4,0,0,0,9,0,6,{26:0,27:1,28:5,29:4,30:1,32:5
  [['La 507',1,0,16,11,1,0,0,0,9,0,6,{27:1,28:5,29:4,30:1,32:5,33:1},600],['Las Rojas',4,2,3,11,3,0,1,0,0,0,3,{26:7,28:1,31:3,32:3},450],['Las Azules',4,1,4,1,3,0,1,0,0,0,0,{26:8,28:2,31:1,32:4},450],['Fantasma',0,0,16,11,7,0,0,0,12,0,6,{26:1,31:1,33:2},700],['Calavera',0,0,2,3,5,0,3,3,0,0,1,{26:5,31:2,33:2},800],['Las del Diablo',0,0,3,11,5,0,9,0,0,3,6,{26:13,28:3,31:3},900],['La Patrona',0,0,1,11,6,0,0,0,0,6,6,{27:2,28:6,29:2,30:1},900],['Las del Muelle',2,1,13,2,4,0,0,0,10,3,2,{26:6,27:9,32:10,33:3},500]]];
 const vistete = (l, e) => { l = [...l]; [4,5,6,7,8,9,11,12,13,24,25].forEach((i, k) => { l[i] = e[k+1]; }); const x = e[12]; if (x) for (let i = 26; i < 34; i++) l[i] = x[i] || 0; return aspecto(l); };
 // Precio de cada accesorio, en el mismo orden de CREA. 0 = gratis
-const TIENDA = [[26,'mascara','Máscaras',[0,0,200,250,250,450,0,150,150,300,0,500,700,900,1500]],[27,'lentes','Lentes',[0,0,250,150,300,300,150,300,150,0]],[28,'cadena','Cadenas',[0,0,0,350,500,700,1200,350,1500,1400,1100,650,300,1000,1600]],[29,'reloj','Relojes',[0,0,900,800,2000,150,400]],[30,'pulsera','Pulseras',[0,0,0,100,100,0,100]],[31,'guantes','Guantes',[0,0,150,150,150,200]],[32,'zapNom','Color de zapatillas',[0,0,0,150,150,400,150,150,150,150,150]],[33,'pecho','Bolsos y chalecos',[0,250,500,350,450,700,400,200,1200,1300,350,450,900,850,800]]];
+const TIENDA = [[26,'mascara','Máscaras',[0,0,200,250,250,450,0,150,150,300,0,500,700,900,1500]],[27,'lentes','Lentes',[0,0,250,150,300,300,150,300,150,0]],[28,'cadena','Cadenas',[0,0,0,350,500,700,1200,350,1500,1400,1100,650,300,1000,1600]],[29,'reloj','Relojes',[0,0,900,800,2000,150,400]],[30,'pulsera','Pulseras',[0,0,0,100,100,0,100]],[31,'guantes','Guantes',[0,0,150,150,150,200]],[32,'zapNom','Color de zapatillas',[0,0,0,150,150,400,150,150,150,150,150]],[33,'pecho','Maletas, mochilas y chalecos',[0,250,500,350,450,700,400,200,1200,1300,350,450,900,850,800,0,650,750,600,550,1500]]];
 const HOMBRE = c => !(c & 1);
 const ASPECTOS = [[0,3,0,0,0,0,0,0,0,1,0,0,0,0,2,2,4,4,4,4,4,4,4,0,0,0],[1,4,0,0,0,0,0,0,0,0,1,0,0,0,2,2,4,4,4,4,4,4,4,0,0,0],[0,5,2,0,0,2,0,0,3,0,2,0,0,0,3,3,4,4,4,4,4,4,4,0,5,5],[1,2,3,0,0,1,0,0,5,4,3,0,0,0,2,2,4,4,4,4,4,4,4,0,1,1]];
 const aspecto = l => { l = Array.isArray(l) ? l : []; const C = CREA, x = l[0] & 1, m = [2,7,C.rostro[x].length,C.colorPelo.length,C.gorra.length,C.colorGorra.length,C.camisa.length,C.pantalon.length,C.zapato[x].length,8,4,C.tela.length,C.tela.length,C.diseno.length,5,5,9,9,9,9,9,9,9,5,C.arriba[x].length,C.abajo[x].length,C.mascara.length,C.lentes.length,C.cadena.length,C.reloj.length,C.pulsera.length,C.guantes.length,C.zapCol.length,C.pecho.length,9,9,9,9,9,9,9,9,9,C.ojos.length,C.manga.length,1,C.tatuB.length,C.tatuB.length,C.tatuC.length,C.tatuF.length,C.tatuB.length], d = i => i > 33 && i < 43 ? 4 : i > 22 ? 0 : i > 15 ? 4 : i > 13 ? 2 : 0; if (l[9]) { l = [...l]; if (l[9] & 1 && !l[28]) l[28] = 1; if (l[9] & 2 && !l[30]) l[30] = 1; if (l[9] & 4 && !l[27]) l[27] = 1; l[9] = 0; } return m.map((n, i) => { const v = l[i] === undefined || l[i] === null ? d(i) : +l[i]|0; return i ? (v >= 0 && v < n ? v : d(i)) : x; }); };

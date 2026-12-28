@@ -1,11 +1,11 @@
 ## Novedades
 
-- Versión para PC con Windows
-- La app avisa cuando hay una versión nueva y te deja bajarla
-- Amigos, chat e invitaciones a tu sala
-- Entrar con Google para guardar tu progreso
-- Gorras, pelo, mochilas y chalecos bien puestos
-- En el celular, el menú de la derecha ya no tapa el modo de juego
+- Mapa nuevo: la Cinta Costera, con la Avenida Balboa, el parque, la ciclovía y el malecón
+- Gráficos Ultra, también en Android
+- Calles de asfalto, aceras y banderas en nueve barrios, y Panamá Viejo de día
+- Selector de barrios nuevo, con imágenes de cada mapa
+- Seis maletas y mochilas nuevas; los tatuajes ya se ven al escogerlos
+- Carrera y giros con más peso, y disparos y pasos con más fuerza
 
 ## Cómo se instala
 
