@@ -3,7 +3,7 @@
 const NUBE = Object.assign({url:'https://lqpzidosvtvspyyxjvwp.supabase.co', key:'sb_publishable_zv4uU2XlX56MqZV6k2Oy7Q_Y6B8FYbF'}, window.PYP_NUBE);
 const Nube = {
   hay(){ return !!(NUBE.url && NUBE.key) && !window.PLOMO_WS && !window.claude; },
-  WEB:'https://kraven507.github.io/el-ghetto-507/',
+  WEB:'https://elghettopanama.github.io/el-ghetto-507/',
   /* ---- repetidor: un canal por jugador que no pudo entrar directo ---- */
   ws:null, n:1, can:new Map(), tun:new Set(),
   abre(){ if (this.ws && this.ws.readyState < 2) return this.va; return this.va = new Promise((ok, no) => { const w = this.ws = new WebSocket(NUBE.url.replace(/^http/, 'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(NUBE.key)+'&vsn=1.0.0'), t = setTimeout(() => { no(new Error('tiempo')); w.close(); }, 8000); w.onopen = () => { clearTimeout(t); ok(); for (const k of this.can.keys()) this.suma(k); }; w.onerror = () => { clearTimeout(t); no(new Error('red')); };
