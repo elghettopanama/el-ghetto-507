@@ -21,7 +21,7 @@ jobs:
           V=$(cat VERSION)
           [[ "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           sha256sum -c El-Ghetto-507.apk.sha256
-          gh release create "v$V" El-Ghetto-507.apk El-Ghetto-507.apk.sha256 --target main --title "El Ghetto 507 v$V" --notes-file NOTAS.md --latest
+          gh release create "v$V" El-Ghetto-507.apk El-Ghetto-507.apk.sha256 juego.txt juego.txt.firma --target main --title "El Ghetto 507 v$V" --notes-file NOTAS.md --latest
   pc:
     needs: android
     if: ${{ !cancelled() && (needs.android.result == 'success' || needs.android.result == 'skipped') }}

@@ -1,16 +1,24 @@
-## El Ghetto 507 3.13.0
+## El Ghetto 507 3.14.0
 
-**Pantalla negra corregida (PC y Android)**
-- Al disparar con el Galil ACE y las demás armas nuevas, la pantalla se ponía negra y el avatar se movía mal. Corregido para todas las armas.
+**La app se actualiza sola**
+- Desde esta versión, tocas Actualizar y el juego baja solo lo que cambió, ahí mismo, y abre la versión nueva. Sin bajar el APK ni instalar.
+- Esta es la última que se instala a mano.
 
-**Escaleras de verdad para los balcones**
-- Ya nadie sube flotando por la pared: hay escaleras de metal con baranda y se suben caminando, escalón por escalón.
-- Los bots también las usan para subir y bajar.
-- Del balcón se puede bajar por la escalera o saltando la baranda.
-- Las mallas altas ya no se cruzan volando.
+**Día, tarde y noche**
+- La hora cambia durante la partida: mañana, tarde, atardecer, noche con luces prendidas y amanecer. También puedes escoger una fija.
 
-**Calidad en PC**
-- Ultra dibuja con más resolución que la pantalla, si tu tarjeta aguanta.
-- Un tirón momentáneo ya no baja la calidad de los gráficos.
+**Disparos y armas**
+- Fogonazo nuevo, con llamarada y luz.
+- Sonido nuevo de disparos: más golpe, chasquido y eco de calle.
+- Galil ACE y Saiga 12 con modelos nuevos.
+
+**Avatares**
+- Al correr se mueven hombros, brazos y arma con el paso. Con pistola, bracean.
+
+**Rivales a la vista**
+- Punto rojo y distancia en metros sobre el rival que tienes a la vista. Se apaga en Ajustes.
+
+**Menú nuevo**
+- Botones, amigos, chat y salas rediseñados.
 
 Para jugar juntos, todos deben tener esta versión.

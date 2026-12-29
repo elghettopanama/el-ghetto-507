@@ -1,0 +1,3 @@
+import java.io.*;import java.nio.file.*;import java.security.*;import java.util.*;
+/** Firma un archivo con la llave de la app. La clave llega por variable de entorno y no se escribe en ningún lado. */
+public class Firma { public static void main(String[] a) throws Exception { char[] c = System.getenv("CLAVE_").toCharArray(); KeyStore k = KeyStore.getInstance(new File(a[0]), c); Signature s = Signature.getInstance("SHA256withRSA"); s.initSign((PrivateKey) k.getKey(a[1], c)); s.update(Files.readAllBytes(Paths.get(a[2]))); Files.write(Paths.get(a[2] + ".firma"), Base64.getEncoder().encode(s.sign())); } }

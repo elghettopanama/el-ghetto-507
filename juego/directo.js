@@ -2,7 +2,7 @@
 // El servicio gratuito de PeerJS solo los presenta; el juego viaja de teléfono a teléfono, o por su repetidor si la red no deja.
 // Quien abre la sala reparte los estados. Si se va, otro toma el puesto y la partida sigue.
 const Directo = {
-  PRE:'ghetto507-v3130-', yo:null, rele:null, con:null, gente:new Map(), estados:{}, sala:null, cree:false, onVoz:null, onPierde:null, onEntra:null,
+  PRE:'ghetto507-v3140-', yo:null, rele:null, con:null, gente:new Map(), estados:{}, sala:null, cree:false, onVoz:null, onPierde:null, onEntra:null,
   opc(){ return window.PYP_PEER || {}; },
   async libreria(){ if (window.Peer) return; await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'peer.min.js'; s.onload = ok; s.onerror = no; document.head.append(s); }); },
   abrePeer(id){ return new Promise((ok, no) => { const p = id ? new Peer(id, this.opc()) : new Peer(this.opc()); let ya = 0; const t = setTimeout(() => { if (!ya) { ya = 1; p.destroy(); no(new Error('tiempo')); } }, 9000); p.on('open', () => { if (!ya) { ya = 1; clearTimeout(t); ok(p); } }); p.on('error', e => { if (!ya) { ya = 1; clearTimeout(t); p.destroy(); no(e); } }); p.on('disconnected', () => { setTimeout(() => { if (!p.destroyed && p.disconnected) try { p.reconnect(); } catch {} }, 1500); }); }); },

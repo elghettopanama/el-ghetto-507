@@ -1,7 +1,7 @@
 {
   "name": "el-ghetto-507",
   "productName": "El Ghetto 507",
-  "version": "3.13.0",
+  "version": "3.14.0",
   "description": "El Ghetto 507, juego de barrios de Panamá",
   "author": "Kraven AI Technology",
   "private": true,
@@ -14,7 +14,7 @@
     "copyright": "© 2026 Kraven AI Technology",
     "publish": null,
     "directories": { "output": "listo" },
-    "files": ["principal.js", "puente.js", "icono.png"],
+    "files": ["principal.js", "puente.js", "paquete.js", "icono.png"],
     "extraResources": [{ "from": "../juego", "to": "juego", "filter": ["**/*", "!node_modules{,/**}", "!datos{,/**}", "!config*.json", "!servidor.js", "!cuentas.js", "!package*.json", "!instalar*", "!*.sql", "!LEEME.md"] }],
     "electronLanguages": ["es", "en-US"],
     "win": { "target": "nsis", "icon": "icono.png" },

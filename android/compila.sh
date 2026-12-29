@@ -2,6 +2,7 @@
 # Compila y firma el APK. Necesita: javac, aapt, dalvik-exchange, zipalign, apksigner y android.jar
 set -e; cd "$(dirname "$0")"; J=${JUEGO:-juego}; JAR=${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}; rm -rf sal; mkdir -p sal/gen sal/cls sal/sop sal/assets/juego
 for f in index.html $(cd $J; ls *.js *.json | grep -v "servidor.js\|cuentas.js\|config\|package") CREDITOS.md CREDITOS-SONIDO.md LICENCIA-ROCKETBOX.md; do cp $J/$f sal/assets/juego/; done; cp -r $J/tex $J/son $J/fue sal/assets/juego/
+V=$(grep -o 'versionName="[^"]*"' AndroidManifest.xml | cut -d'"' -f2); N=$(grep -o "NATIVO = [0-9]*" src/net/kravenai/ghetto507/Principal.java | grep -o "[0-9]*$"); python3 lista.py sal/assets/juego $V $N > sal/assets/juego.txt
 aapt package -f -m -J sal/gen -M AndroidManifest.xml -S res -I $JAR
 javac -nowarn --release 8 -encoding UTF-8 -cp $JAR -d sal/sop $(find soporte -name "*.java") 2>&1 | grep -v "warning\|Picked\|Note" || true
 javac -nowarn --release 8 -encoding UTF-8 -cp $JAR:sal/sop -d sal/cls $(find src sal/gen -name "*.java") 2>&1 | grep -v "warning\|Picked\|Note" || true
