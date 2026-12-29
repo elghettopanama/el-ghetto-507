@@ -1,8 +1,16 @@
-## El Ghetto 507 3.12.3
+## El Ghetto 507 3.13.0
 
-**Movimiento de los avatares corregido**
-- El cuerpo va derecho al caminar, trotar y correr: antes los hombros iban siempre girados y uno quedaba más alto que el otro.
-- Al ir de lado o en diagonal, todo el cuerpo gira hacia donde corre y la cabeza sigue mirando al frente. Antes las piernas iban para un lado y el pecho para otro.
-- Menos bamboleo del torso al correr.
-- Cambios de dirección más suaves.
-- Aplica con arma larga, pistola, machete y cuchillo.
+**Pantalla negra corregida (PC y Android)**
+- Al disparar con el Galil ACE y las demás armas nuevas, la pantalla se ponía negra y el avatar se movía mal. Corregido para todas las armas.
+
+**Escaleras de verdad para los balcones**
+- Ya nadie sube flotando por la pared: hay escaleras de metal con baranda y se suben caminando, escalón por escalón.
+- Los bots también las usan para subir y bajar.
+- Del balcón se puede bajar por la escalera o saltando la baranda.
+- Las mallas altas ya no se cruzan volando.
+
+**Calidad en PC**
+- Ultra dibuja con más resolución que la pantalla, si tu tarjeta aguanta.
+- Un tirón momentáneo ya no baja la calidad de los gráficos.
+
+Para jugar juntos, todos deben tener esta versión.
