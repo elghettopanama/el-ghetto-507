@@ -320,6 +320,7 @@ const EDIC = {n:['Bronce','Plata','Oro','Leyenda'], c:['#d08a52','#c9d2dc','#ffc
 const fotoPieza = (s, v) => `background-image:url(tex/piezas.webp);background-size:800% 700%;background-position:${v/7*100}% ${TALLER.findIndex(t => t.k === s)/6*100}%`, fotoEdic = (w, t) => `background-image:url(tex/edic.webp);background-size:400% 1200%;background-position:${t/3*100}% ${EDIC.armas.indexOf(w)/11*100}%`;
 const _fic = new Map();
 // ficha final del arma con sus piezas
+for (const [i, a] of ARMAS.entries()) { a.ret ??= 1; a.mov ??= 1; a.sil ??= 0; a.zoom ??= i === 7 ? 6 : 1; } // valores de fábrica para toda arma, aunque no tenga accesorios
 function fichaArma(w, k){ if (!k) return ARMAS[w]; const id = w+'|'+k; let f = _fic.get(id); if (f) return f; const A = ARMAS[w]; f = {...A, vel:A.vel, ret:1, zoom:w === 7 ? 6 : 1, sil:0}; let gd = 1, gv = 1; TALLER.forEach(t => { const i = t.k, o = t.op[k[i]]; if (!o || !k[i]) return; gd *= o.dmg || 1; gv *= o.vel || 1; for (const q of ['alc','disp','mov','rec','ret']) if (o[q]) f[q] *= o[q]; if (o.car) f.car = Math.round(f.car*o.car); if (o.zoom) f.zoom = o.zoom; if (o.sil) f.sil = 1; }); f.sil ||= A.sil || 0; if (w === 7) f.zoom = 6; if (f.car > A.car && A.res !== Infinity) f.res = Math.round(A.res*1.15);
   f.dmg = A.dmg*(1+.04*k[6])*gd; f.ret *= 1-.08*k[7]; f.disp *= 1-.08*k[7]; f.rec *= 1-.06*k[8]; f.vel = A.vel*gv; _fic.set(id, f); return f; }
 
